@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "platform": "macOS arm64",
+    "R": "4.6.0",
+    "Matrix": "1.7-5",
+    "data.table": "1.18.4",
+    "Python": "3.9.6"
+  },
+  "runs": [
+    {
+      "analysis_seconds": 0.052,
+      "cells": 2844,
+      "contrasts": 8,
+      "donors": 24,
+      "excluded_zero": 2,
+      "genes": 128,
+      "gzip_bytes": 162900,
+      "max_abs_error": 1.77635683940025e-15,
+      "peak_rss_mib": 268.08,
+      "planted_contrasts": 4,
+      "seed": 117,
+      "sign_accuracy": 1,
+      "tolerance": 1e-10,
+      "wall_seconds": 0.8156
+    },
+    {
+      "analysis_seconds": 0.055,
+      "cells": 2844,
+      "contrasts": 8,
+      "donors": 24,
+      "excluded_zero": 2,
+      "genes": 128,
+      "gzip_bytes": 162900,
+      "max_abs_error": 1.77635683940025e-15,
+      "peak_rss_mib": 267.45,
+      "planted_contrasts": 4,
+      "seed": 117,
+      "sign_accuracy": 1,
+      "tolerance": 1e-10,
+      "wall_seconds": 0.8138
+    },
+    {
+      "analysis_seconds": 0.054,
+      "cells": 2844,
+      "contrasts": 8,
+      "donors": 24,
+      "excluded_zero": 2,
+      "genes": 128,
+      "gzip_bytes": 162900,
+      "max_abs_error": 1.77635683940025e-15,
+      "peak_rss_mib": 266.59,
+      "planted_contrasts": 4,
+      "seed": 117,
+      "sign_accuracy": 1,
+      "tolerance": 1e-10,
+      "wall_seconds": 0.8135
+    }
+  ]
+}
