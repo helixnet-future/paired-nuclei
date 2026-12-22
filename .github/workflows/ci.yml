@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -15,7 +15,15 @@ jobs:
           r-version: '4.6.0'
           use-public-rspm: true
       - name: Install dependencies
-        run: Rscript --vanilla -e 'install.packages(c("Matrix","data.table"))'
+        shell: Rscript --vanilla {0}
+        run: |
+          required <- c("Matrix", "data.table")
+          available <- function() vapply(required, requireNamespace, logical(1), quietly = TRUE)
+          for (mirror in unique(c(Sys.getenv("RSPM"), "https://cloud.r-project.org"))) {
+            if (all(available())) break
+            if (nzchar(mirror)) install.packages(required[!available()], repos = mirror)
+          }
+          stopifnot(all(available()))
       - name: Generate fixture
         run: Rscript --vanilla data/synthetic/generate.R
       - name: Check invariants and numerical reference
