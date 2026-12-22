@@ -1,0 +1,10 @@
+Package: pairednuclei
+Type: Project
+Title: Reference Checks for Paired Sparse Count Summaries
+Version: 0.1.0
+Authors@R: person("Evan", role = c("aut", "cre"), email = "research@hxnetfuture.com")
+Description: Synthetic checks for barcode alignment, donor eligibility and sparse expression summaries.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.3.0)
+Imports: Matrix (>= 1.6-0), data.table (>= 1.15.0)
