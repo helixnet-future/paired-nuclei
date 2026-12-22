@@ -1,0 +1,24 @@
+name: Check benchmark
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2
+        with:
+          r-version: '4.6.0'
+          use-public-rspm: true
+      - name: Install dependencies
+        run: Rscript --vanilla -e 'install.packages(c("Matrix","data.table"))'
+      - name: Generate fixture
+        run: Rscript --vanilla data/synthetic/generate.R
+      - name: Check invariants and numerical reference
+        run: Rscript --vanilla tests/run.R
+      - name: Measure a fresh worker
+        run: python3 benchmarks/run_benchmark.py
